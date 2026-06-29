@@ -1,6 +1,8 @@
 # Dependency directories
 node_modules/
 **/node_modules/
+venv/
+.venv/
 
 # Production build outputs
 dist/
@@ -22,12 +24,19 @@ backend/data/*.db-journal
 # Secrets & Environment keys
 .env
 .env.local
+.env.production
 .env.development.local
 .env.test.local
 .env.production.local
 server/.env
 backend/.env
 frontend/.env
+
+# Python caches
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
 
 # Log files
 logs/
