@@ -1,0 +1,26 @@
+# Dockerfile for NEXUM Backend
+FROM node:18-alpine
+
+# Set working directory
+WORKDIR /app
+
+# Copy dependency configs
+COPY backend/package*.json ./
+
+# Install npm packages
+RUN npm install --omit=dev
+
+# Copy server code
+COPY backend/ ./
+
+# Compile TypeScript
+RUN npm run build
+
+# Expose backend API port
+EXPOSE 5000
+
+# Set environment
+ENV NODE_ENV=production
+
+# Run compiled node server
+CMD ["npm", "start"]

@@ -1,0 +1,35 @@
+version: '3.8'
+
+services:
+  # 1. Express Backend Service
+  backend:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.backend
+    ports:
+      - "5000:5000"
+    environment:
+      - PORT=5000
+      - NODE_ENV=production
+      - JWT_SECRET=change_this_to_a_long_secret_signature_key
+      - JWT_REFRESH_SECRET=change_this_to_a_long_refresh_signature_key
+      - JWT_EXPIRES_IN=15m
+      - JWT_REFRESH_EXPIRES_IN=7d
+      - DB_PATH=./data/system.db
+      - MOCK_DB_PATH=./data/mock_execution.db
+      - SESSION_INACTIVITY_LIMIT_MS=900000
+    volumes:
+      - backend-data:/app/data
+
+  # 2. Frontend React + Nginx Proxy Service
+  frontend:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.frontend
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
+
+volumes:
+  backend-data:

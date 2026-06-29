@@ -1,0 +1,28 @@
+# Implementation Tasks: NEXUM Production-Grade Upgrade (Completed)
+
+- `[x]` Reorganize Project Directories
+  - `[x]` Scaffold `frontend/` and `backend/` monorepo directories
+  - `[x]` Migrate client code to `frontend/` and Express code to `backend/`
+  - `[x]` Configure root `package.json` with parallel runner scripts (`concurrently`)
+  - `[x]` Re-map development proxy settings
+- `[x]` Upgrade AI NLP SQL Translator
+  - `[x]` Support CTEs (Common Table Expressions) and window functions
+  - `[x]` Support subqueries, aggregate grouping, and HAVING conditions
+  - `[x]` Generate query alternatives sorted by accuracy confidence scores
+- `[x]` Implement SQL Optimization & Inspection Engine
+  - `[x]` Scan statements for `SELECT *` and suggest column listing optimizations
+  - `[x]` Scan for redundant filters or missing join indices
+  - `[x]` Compute optimization scores (0-100) and compile suggestions
+- `[x]` Draft Technical Documentation & Reports
+  - `[x]` Create `docs/srs_specification.md` (detailed SRS report)
+  - `[x]` Create `docs/project_report.md` (comprehensive final-year report)
+  - `[x]` Add MIT `LICENSE` file
+- `[x]` Create Docker Deployment Configurations
+  - `[x]` Write `docker/Dockerfile.frontend` and `docker/Dockerfile.backend`
+  - `[x]` Write Nginx configuration `docker/nginx.conf`
+  - `[x]` Configure monorepo orchestrator `docker-compose.yml`
+- `[x]` Clone Folder & Rename Workspace
+  - `[x]` Run PowerShell copy script to transfer repository to `C:\Users\Dell\Desktop\QueryCraft Ai` (excluding node_modules)
+- `[x]` Verify System Build Compilation
+  - `[x]` Confirm parallel dev boot run works cleanly
+  - `[x]` Verify that typescript builds compile with 0 warnings
